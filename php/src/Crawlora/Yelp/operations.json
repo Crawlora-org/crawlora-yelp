@@ -1,0 +1,355 @@
+{
+  "platform": "yelp",
+  "operationCount": 8,
+  "operationIds": [
+    "yelp-business",
+    "yelp-business-menu",
+    "yelp-business-photos",
+    "yelp-business-review-highlights",
+    "yelp-business-reviews",
+    "yelp-business-reviews-search",
+    "yelp-geocode",
+    "yelp-search"
+  ],
+  "methods": {
+    "business": "yelp-business",
+    "business_menu": "yelp-business-menu",
+    "business_photos": "yelp-business-photos",
+    "business_reviews": "yelp-business-reviews",
+    "business_review_highlights": "yelp-business-review-highlights",
+    "business_reviews_search": "yelp-business-reviews-search",
+    "geocode": "yelp-geocode",
+    "search": "yelp-search"
+  },
+  "operations": {
+    "yelp-business": {
+      "id": "yelp-business",
+      "method": "GET",
+      "path": "/yelp/business/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-business-menu": {
+      "id": "yelp-business-menu",
+      "method": "GET",
+      "path": "/yelp/business/{id}/menu",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-business-photos": {
+      "id": "yelp-business-photos",
+      "method": "GET",
+      "path": "/yelp/business/{id}/photos",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        },
+        {
+          "description": "Max photos to return, 1-50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Pagination offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-business-reviews": {
+      "id": "yelp-business-reviews",
+      "method": "GET",
+      "path": "/yelp/business/{id}/reviews",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        },
+        {
+          "description": "Max reviews to return, 1-50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Pagination offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-business-review-highlights": {
+      "id": "yelp-business-review-highlights",
+      "method": "GET",
+      "path": "/yelp/business/{id}/reviews/highlights",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-business-reviews-search": {
+      "id": "yelp-business-reviews-search",
+      "method": "GET",
+      "path": "/yelp/business/{id}/reviews/search",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yelp business alias or encoded id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "pequods-pizza-chicago-3"
+        },
+        {
+          "description": "Keyword to search reviews for",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "crust"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-geocode": {
+      "id": "yelp-geocode",
+      "method": "GET",
+      "path": "/yelp/geocode",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "address",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-form address to geocode",
+          "in": "query",
+          "name": "address",
+          "required": true,
+          "type": "string",
+          "x-example": "1600 Amphitheatre Parkway, Mountain View, CA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yelp-search": {
+      "id": "yelp-search",
+      "method": "GET",
+      "path": "/yelp/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "pizza"
+        },
+        {
+          "description": "Neighborhood, city, state, or zip code",
+          "in": "query",
+          "name": "location",
+          "required": true,
+          "type": "string",
+          "x-example": "San Francisco, CA"
+        },
+        {
+          "description": "Max results to return, 1-50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Pagination offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

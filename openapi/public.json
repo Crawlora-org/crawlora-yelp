@@ -1,0 +1,1343 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "yelp.AddressDetails": {
+      "properties": {
+        "address_line_1": {
+          "type": "string"
+        },
+        "address_line_2": {
+          "type": "string"
+        },
+        "address_line_3": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "formatted_address": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.BusinessAttribute": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.BusinessItem": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "address_details": {
+          "$ref": "#/definitions/yelp.AddressDetails"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "coordinates": {
+          "$ref": "#/definitions/yelp.Coordinates"
+        },
+        "encoded_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the Yelp mobile record that the members above do not model, with the shape of the upstream JSON (for example the price tier number, category aliases and filters, photo counts and ids, share and menu links, ad and tracking members). Search rows add the result wrapper's own members under `wrapper`; a business detail adds the response envelope's members under `envelope`.",
+          "type": "object"
+        },
+        "id": {
+          "example": "tonys-pizza-napoletana-san-francisco",
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "neighborhoods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "phone_number": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.Coordinates": {
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessMenuResponse": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream response outside the menu items, such as its\nstatus message.",
+          "type": "object"
+        },
+        "id": {
+          "example": "pequods-pizza-chicago-3",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/yelp.MobileMenuItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessPhotosResponse": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream response outside the photos, such as its status\nmessage.",
+          "type": "object"
+        },
+        "id": {
+          "example": "pequods-pizza-chicago-3",
+          "type": "string"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/yelp.MobilePhotoItem"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 6052,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessResponse": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "address_details": {
+          "$ref": "#/definitions/yelp.AddressDetails"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "attributes": {
+          "items": {
+            "$ref": "#/definitions/yelp.BusinessAttribute"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "coordinates": {
+          "$ref": "#/definitions/yelp.Coordinates"
+        },
+        "description": {
+          "type": "string"
+        },
+        "encoded_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the Yelp mobile record that the members above do not model, with the shape of the upstream JSON (for example the price tier number, category aliases and filters, photo counts and ids, share and menu links, ad and tracking members). Search rows add the result wrapper's own members under `wrapper`; a business detail adds the response envelope's members under `envelope`.",
+          "type": "object"
+        },
+        "health_score": {
+          "type": "string"
+        },
+        "hours": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "tonys-pizza-napoletana-san-francisco",
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "neighborhoods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "phone_number": {
+          "type": "string"
+        },
+        "photo_count": {
+          "type": "integer"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "year_established": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessReviewHighlightsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream response outside the highlights, such as its\nstatus message.",
+          "type": "object"
+        },
+        "highlights": {
+          "items": {
+            "$ref": "#/definitions/yelp.MobileReviewHighlight"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "pequods-pizza-chicago-3",
+          "type": "string"
+        },
+        "total": {
+          "example": 5,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessReviewsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream response outside the reviews: the reviewer type,\nthe review counts per language, the available languages and the\nnot-recommended review count.",
+          "type": "object"
+        },
+        "id": {
+          "example": "pequods-pizza-chicago-3",
+          "type": "string"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/yelp.MobileReviewItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileBusinessReviewsSearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream response outside the reviews, such as the\nreviewer type and its status message.",
+          "type": "object"
+        },
+        "id": {
+          "example": "pequods-pizza-chicago-3",
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/yelp.MobileReviewSearchItem"
+          },
+          "type": "array"
+        },
+        "term": {
+          "example": "crust",
+          "type": "string"
+        },
+        "total": {
+          "example": 20,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileGeocodeResponse": {
+      "properties": {
+        "address": {
+          "example": "1600 Amphitheatre Parkway, Mountain View, CA",
+          "type": "string"
+        },
+        "address_line_1": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "coordinates": {
+          "$ref": "#/definitions/yelp.Coordinates"
+        },
+        "country": {
+          "type": "string"
+        },
+        "county": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "yelp_available": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileMenuItem": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Members of the upstream menu item that are not modelled above. `photos`\nholds every photo of the item (this item's `photo` is only the first).",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "photo": {
+          "type": "string"
+        },
+        "photo_count": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "string"
+        },
+        "review_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobilePhotoItem": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Members of the upstream photo that are not modelled above, such as the\ngallery index, photo type, positive-feedback count and business id.",
+          "type": "object"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "share_url": {
+          "type": "string"
+        },
+        "time_created": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileReviewHighlight": {
+      "properties": {
+        "extras": {
+          "description": "Members of the upstream highlight that are not modelled above, such as\nits title, type and whether the entity matches the query.",
+          "type": "object"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "review_id": {
+          "type": "string"
+        },
+        "sentence_html": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileReviewItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_location": {
+          "type": "string"
+        },
+        "author_review_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Members of the upstream review that are not modelled above: the review\nphotos and videos, previous review versions, the business block, the\nreviewer's friend, photo and check-in counts, member-since date and\nencoded id, feedback counts and flags.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "share_url": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time_modified": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileReviewSearchItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_location": {
+          "type": "string"
+        },
+        "author_review_count": {
+          "type": "integer"
+        },
+        "excerpt_html": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Members of the upstream review that are not modelled above: the full\nattributed review text (`text_attributed`), the reviewer's photo, the\nreview photos and videos, previous versions, the business block and the\nreviewer's counts and flags.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "share_url": {
+          "type": "string"
+        },
+        "time_modified": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.MobileSearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the Yelp search response outside the result rows that the fields above do not model (the resolved location and region, neighborhoods, suggestions, local ads, filters and experiment flags), with the shape of the upstream JSON.",
+          "type": "object"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "location": {
+          "example": "San Francisco, CA",
+          "type": "string"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/yelp.BusinessItem"
+          },
+          "type": "array"
+        },
+        "term": {
+          "example": "pizza",
+          "type": "string"
+        },
+        "total": {
+          "example": 240,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessMenuResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessMenuResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessPhotosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessPhotosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessReviewHighlightsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessReviewHighlightsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileBusinessReviewsSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileBusinessReviewsSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileGeocodeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileGeocodeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yelp.mobileSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yelp.MobileSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/yelp/business/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up a single Yelp business by alias or encoded id.",
+        "operationId": "yelp-business",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Yelp business detail",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/business/{id}/menu": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches menu items for a Yelp business.",
+        "operationId": "yelp-business-menu",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessMenuResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Yelp business menu",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/business/{id}/photos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches the photo gallery for a Yelp business.",
+        "operationId": "yelp-business-photos",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          },
+          {
+            "description": "Max photos to return, 1-50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Pagination offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessPhotosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Yelp business photos",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/business/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches reviews for a Yelp business.",
+        "operationId": "yelp-business-reviews",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          },
+          {
+            "description": "Max reviews to return, 1-50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Pagination offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Yelp business reviews",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/business/{id}/reviews/highlights": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches thematic review snippets (extracted talking points with a supporting quote) for a Yelp business.",
+        "operationId": "yelp-business-review-highlights",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessReviewHighlightsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Yelp business review highlights",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/business/{id}/reviews/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches a Yelp business's reviews for a keyword, returning a highlighted excerpt per match.",
+        "operationId": "yelp-business-reviews-search",
+        "parameters": [
+          {
+            "description": "Yelp business alias or encoded id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "pequods-pizza-chicago-3"
+          },
+          {
+            "description": "Keyword to search reviews for",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "crust"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileBusinessReviewsSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Yelp business reviews by keyword",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/geocode": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves a free-form address into structured location data (coordinates, city, state, zip, county). Not business-scoped.",
+        "operationId": "yelp-geocode",
+        "parameters": [
+          {
+            "description": "Free-form address to geocode",
+            "in": "query",
+            "name": "address",
+            "required": true,
+            "type": "string",
+            "x-example": "1600 Amphitheatre Parkway, Mountain View, CA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileGeocodeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Geocode a free-form address",
+        "tags": [
+          "yelp"
+        ]
+      }
+    },
+    "/yelp/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Yelp businesses for a term and location.",
+        "operationId": "yelp-search",
+        "parameters": [
+          {
+            "description": "Search term",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "pizza"
+          },
+          {
+            "description": "Neighborhood, city, state, or zip code",
+            "in": "query",
+            "name": "location",
+            "required": true,
+            "type": "string",
+            "x-example": "San Francisco, CA"
+          },
+          {
+            "description": "Max results to return, 1-50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Pagination offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yelp.mobileSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Yelp businesses",
+        "tags": [
+          "yelp"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "yelp"
+    }
+  ]
+}
