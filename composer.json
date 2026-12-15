@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/yelp",
+  "description": "PHP client for Crawlora's hosted Yelp API. Access local business search, business details, reviews, menus, photos, and geocoding.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "yelp",
+    "yelp-api",
+    "yelp-scraper",
+    "yelp-data",
+    "yelp-local-business-search",
+    "yelp-business-details",
+    "yelp-reviews",
+    "yelp-menus",
+    "yelp-photos",
+    "yelp-geocoding"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Yelp\\": "php/src/Crawlora/Yelp/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Yelp\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yelp-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-yelp",
+    "docs": "https://github.com/Crawlora-org/crawlora-yelp/blob/main/php/README.md"
+  }
+}

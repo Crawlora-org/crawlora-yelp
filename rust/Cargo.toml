@@ -1,0 +1,26 @@
+[package]
+name = "crawlora-yelp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Async Rust client for Crawlora's hosted Yelp API. Access local business search, business details, reviews, menus, photos, and geocoding. Requires a Crawlora API key."
+license = "MIT"
+homepage = "https://crawlora.net/?utm_source=crates.io&utm_medium=referral&utm_campaign=platform-clients&utm_content=yelp-rust-homepage"
+repository = "https://github.com/Crawlora-org/crawlora-yelp"
+documentation = "https://crawlora.net/docs?utm_source=crates.io&utm_medium=referral&utm_campaign=platform-clients&utm_content=yelp-rust-api-docs"
+readme = "README.md"
+keywords = ["crawlora", "yelp", "api-client", "web-scraping"]
+categories = ["api-bindings", "web-programming"]
+include = ["Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "src/**", "docs/**", "examples/**"]
+
+[dependencies]
+percent-encoding = "2.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+url = "2"
+
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "docsrs"]
